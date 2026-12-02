@@ -1,0 +1,10 @@
+{
+  "stepDefinitions": [
+    "cypress/e2e/[filepath].{js,ts}",
+    "cypress/support/step_definitions/**/*.{js,ts}"
+  ],
+  "messages": {
+    "enabled": true,
+    "output": "cypress/reports/cucumber-messages.ndjson"
+  }
+}
