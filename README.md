@@ -67,7 +67,7 @@ cypress-estoquelab/
 
 Os arquivos `.feature` registram exemplos do comportamento esperado. O preprocessor associa cada passo a uma implementação JavaScript que interage com a aplicação e verifica o resultado.
 
-A integração usa `@badeball/cypress-cucumber-preprocessor`, mantido pela comunidade, junto ao preprocessor esbuild. O Cypress não mantém suporte oficial ao Cucumber; essa integração foi escolhida porque o projeto já possui cenários escritos em Gherkin.
+A integração usa `@badeball/cypress-cucumber-preprocessor`, mantido pela comunidade, junto ao preprocessor esbuild. O Cypress não mantém suporte oficial ao Cucumber.
 
 ### Organização dos step definitions
 
