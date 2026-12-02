@@ -2,6 +2,7 @@
   "name": "cypress-estoquelab",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Automação E2E BDD para o EstoqueLab com Cypress e Cucumber.",
   "scripts": {
     "cy:open": "cypress open --e2e",
