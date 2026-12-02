@@ -1,0 +1,17 @@
+{
+  "name": "cypress-estoquelab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automação E2E BDD para o EstoqueLab com Cypress e Cucumber.",
+  "scripts": {
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run --e2e",
+    "cy:run:chrome": "cypress run --e2e --browser chrome"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "2.2.8",
+    "cypress": "16.5.0",
+    "esbuild": "^0.27.0"
+  }
+}
