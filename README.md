@@ -42,6 +42,9 @@ cypress-estoquelab/
 │   └── support/
 │       └── e2e.js
 │
+├── .github/
+│   └── workflows/
+│       └── cypress.yml
 ├── .cypress-cucumber-preprocessorrc.json
 ├── .env.example
 ├── .gitignore
@@ -207,7 +210,9 @@ O preprocessor também está configurado para produzir mensagens Cucumber em `cy
 
 ## Integração contínua (CI)
 
-Ainda não há um workflow de GitHub Actions no repositório. A próxima etapa recomendada é executar `npm ci` e `npm run cy:run` em cada `push` e `pull_request`, armazenando screenshots e mensagens Cucumber como artefatos quando houver falhas.
+O workflow `.github/workflows/cypress.yml` executa os cenários E2E em cada `push` e `pull_request`, além de permitir execução manual pela aba **Actions**. A pipeline usa Node.js 22.18, instala as versões do `package-lock.json` com `npm ci` e executa `npm run cy:run` contra a aplicação pública EstoqueLab.
+
+Screenshots e mensagens Cucumber são publicados como artefatos da execução e ficam disponíveis por 14 dias. O workflow usa permissões de leitura para o conteúdo do repositório e não exige secrets.
 
 ## Próximos passos
 
@@ -217,7 +222,7 @@ O projeto está em desenvolvimento e pode evoluir por etapas:
 - [x] Automatizar os nove cenários de login recebidos.
 - [x] Centralizar a URL base da aplicação e permitir sobrescrita por ambiente.
 - [ ] Organizar as próximas features por área funcional.
-- [ ] Adicionar workflow de execução no GitHub Actions.
+- [x] Adicionar workflow de execução no GitHub Actions.
 - [ ] Publicar relatórios HTML como artefatos da CI.
 - [ ] Ampliar a cobertura para produtos, movimentações e demais fluxos.
 - [ ] Evoluir a estratégia de dados e seletores conforme a aplicação permitir.
