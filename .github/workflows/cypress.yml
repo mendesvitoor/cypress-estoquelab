@@ -1,0 +1,47 @@
+name: Cypress E2E
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cypress:
+    name: Executar cenários E2E
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CYPRESS_BASE_URL: https://estoquelab.netlify.app/
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.18
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes Cypress
+        uses: cypress-io/github-action@v7
+        with:
+          install: false
+          command: npm run cy:run
+
+      - name: Salvar evidências da execução
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-evidencias-${{ github.run_number }}
+          path: |
+            cypress/screenshots/
+            cypress/reports/cucumber-messages.ndjson
+          if-no-files-found: ignore
+          retention-days: 14
